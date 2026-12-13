@@ -31,33 +31,25 @@ jobs:
           npm run build
           npx cap sync android
 
-      - name: Decode Keystore (if configured)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
-        run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release-keystore.jks
-
-      - name: Build Signed Release AAB (when Keystore secret exists)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      - name: Build Android AAB & Debug APK
         working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease \
-            -Pandroid.injected.signing.store.file=release-keystore.jks \
-            -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
-            -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS }}" \
-            -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASSWORD }}"
-
-      - name: Build Unsigned Release AAB (when no Keystore secret)
-        if: ${{ secrets.KEYSTORE_BASE64 == '' }}
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew bundleRelease
-
-      - name: Build Debug APK for direct phone testing
-        working-directory: android
-        run: |
-          chmod +x gradlew
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release-keystore.jks
+            ./gradlew bundleRelease \
+              -Pandroid.injected.signing.store.file=release-keystore.jks \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          else
+            ./gradlew bundleRelease
+          fi
           ./gradlew assembleDebug
 
       - name: Upload Play Store AAB Artifact
