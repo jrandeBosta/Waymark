@@ -20,6 +20,7 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/d3-geo": "^3.1.1",
@@ -29,6 +30,7 @@
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
