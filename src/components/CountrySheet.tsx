@@ -54,6 +54,10 @@ export const CountrySheet: React.FC<CountrySheetProps> = ({
   const activeStatus = existing?.status;
 
   const handleStatusClick = (status: TravelStatus) => {
+    if (activeStatus === status) {
+      onSaveCountry(numericId, null);
+      return;
+    }
     onSaveCountry(numericId, {
       status,
       notes: notes.trim() || undefined,

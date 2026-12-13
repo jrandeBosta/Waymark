@@ -24,6 +24,8 @@ interface WorldMap2DProps {
   cities: CityItem[];
   airports: AirportItem[];
   onSelectCountry: (numericId: string) => void;
+  onToggleCity?: (cityId: string) => void;
+  onToggleAirport?: (airportId: string) => void;
 }
 
 const WIDTH = 960;
@@ -42,6 +44,8 @@ export const WorldMap2D: React.FC<WorldMap2DProps> = ({
   cities,
   airports,
   onSelectCountry,
+  onToggleCity,
+  onToggleAirport,
 }) => {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -204,9 +208,19 @@ export const WorldMap2D: React.FC<WorldMap2DProps> = ({
             const coords = projection([city.lng, city.lat]);
             if (!coords) return null;
             const status = profile.cities[city.id];
-            const r = Math.max(2, 4.2 / Math.sqrt(zoom));
+            const r = Math.max(2, 4.5 / Math.sqrt(zoom));
             return (
-              <g key={city.id} transform={`translate(${coords[0]}, ${coords[1]})`} className="pointer-events-none">
+              <g
+                key={city.id}
+                transform={`translate(${coords[0]}, ${coords[1]})`}
+                className="cursor-pointer"
+                onClick={(e) => {
+                  if (dragRef.current.moved) return;
+                  e.stopPropagation();
+                  onToggleCity?.(city.id);
+                }}
+              >
+                <title>{city.name} (click para desmarcar)</title>
                 <circle
                   r={r}
                   fill={status === 'wishlist' ? palette.wishlist : palette.cityPin}
@@ -220,9 +234,19 @@ export const WorldMap2D: React.FC<WorldMap2DProps> = ({
           {visibleAirports.map((ap) => {
             const coords = projection([ap.lng, ap.lat]);
             if (!coords) return null;
-            const r = Math.max(2, 3.6 / Math.sqrt(zoom));
+            const r = Math.max(2, 3.8 / Math.sqrt(zoom));
             return (
-              <g key={ap.id} transform={`translate(${coords[0]}, ${coords[1]})`} className="pointer-events-none">
+              <g
+                key={ap.id}
+                transform={`translate(${coords[0]}, ${coords[1]})`}
+                className="cursor-pointer"
+                onClick={(e) => {
+                  if (dragRef.current.moved) return;
+                  e.stopPropagation();
+                  onToggleAirport?.(ap.id);
+                }}
+              >
+                <title>{ap.iata} — {ap.city} (click para desmarcar)</title>
                 <rect
                   x={-r}
                   y={-r}

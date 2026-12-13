@@ -13,6 +13,7 @@ import {
   Settings,
   Stamp,
   Sun,
+  Zap,
 } from 'lucide-react';
 import type { AppTab, MapMode } from './types/travel';
 import { useTravelStore } from './store/useTravelStore';
@@ -55,6 +56,7 @@ export function App() {
 
   const [tab, setTab] = useState<AppTab>('map');
   const [mapMode, setMapMode] = useState<MapMode>('2d');
+  const [quickMode, setQuickMode] = useState(false);
   const [selectedCountryId, setSelectedCountryId] = useState<string | null>(null);
   const [filterYear, setFilterYear] = useState<number | null>(null);
   const [isReplaying, setIsReplaying] = useState(false);
@@ -114,6 +116,19 @@ export function App() {
     }, 650);
     return () => window.clearInterval(timer);
   }, [isReplaying, stats.years, filterYear]);
+
+  const handleMapCountryTap = (numericId: string) => {
+    if (!quickMode) {
+      setSelectedCountryId(numericId);
+      return;
+    }
+    const existing = activeProfile.countries[numericId];
+    if (existing) {
+      setCountryRecord(numericId, null);
+    } else {
+      setCountryRecord(numericId, { status: 'visited', lastYear: new Date().getFullYear() });
+    }
+  };
 
   const handleQuickToggleCountry = (numericId: string) => {
     const existing = activeProfile.countries[numericId];
@@ -235,6 +250,18 @@ export function App() {
               {/* Layer toggles */}
               <div className="flex items-center gap-1.5 flex-wrap">
                 <button
+                  onClick={() => setQuickMode((q) => !q)}
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer"
+                  style={{
+                    backgroundColor: quickMode ? palette.visited : 'var(--wm-surface)',
+                    borderColor: quickMode ? palette.visited : 'var(--wm-border)',
+                    color: quickMode ? '#ffffff' : 'var(--wm-text)',
+                  }}
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>{t.map.quickMode}</span>
+                </button>
+                <button
                   onClick={() => updateSettings({ showCityPins: !settings.showCityPins })}
                   className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer"
                   style={{
@@ -288,7 +315,9 @@ export function App() {
                   filterYear={filterYear}
                   cities={allCities}
                   airports={allAirports}
-                  onSelectCountry={setSelectedCountryId}
+                  onSelectCountry={handleMapCountryTap}
+                  onToggleCity={(cityId) => setCityStatus(cityId, null)}
+                  onToggleAirport={(airportId) => setAirportStatus(airportId, null)}
                 />
               ) : (
                 <Globe3D
@@ -302,13 +331,17 @@ export function App() {
                   filterYear={filterYear}
                   cities={allCities}
                   airports={allAirports}
-                  onSelectCountry={setSelectedCountryId}
+                  onSelectCountry={handleMapCountryTap}
                 />
               )}
 
               {/* Subtle floating hint */}
               <div className="pointer-events-none absolute left-3 top-3 px-2.5 py-1 rounded-lg bg-[var(--wm-surface)]/80 backdrop-blur border border-[var(--wm-border)] text-[10px] font-medium text-[var(--wm-text-muted)]">
-                {filterYear ? `${filterYear}` : t.map.tapCountryHint}
+                {filterYear
+                  ? `${filterYear}`
+                  : quickMode
+                    ? t.map.quickModeHint
+                    : t.map.tapCountryHint}
               </div>
             </div>
 
