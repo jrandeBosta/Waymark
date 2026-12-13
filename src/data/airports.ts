@@ -1,0 +1,73 @@
+import type { AirportItem } from '../types/travel';
+
+export const AIRPORTS: AirportItem[] = [
+  // Europe
+  { id: 'MAD', iata: 'MAD', name: 'Adolfo Suárez Madrid-Barajas', city: 'Madrid', countryIso: 'ES', lat: 40.4983, lng: -3.5676 },
+  { id: 'BCN', iata: 'BCN', name: 'Josep Tarradellas Barcelona-El Prat', city: 'Barcelona', countryIso: 'ES', lat: 41.2974, lng: 2.0833 },
+  { id: 'PMI', iata: 'PMI', name: 'Palma de Mallorca', city: 'Palma', countryIso: 'ES', lat: 39.5517, lng: 2.7388 },
+  { id: 'AGP', iata: 'AGP', name: 'Málaga-Costa del Sol', city: 'Málaga', countryIso: 'ES', lat: 36.6749, lng: -4.4991 },
+  { id: 'LIS', iata: 'LIS', name: 'Humberto Delgado', city: 'Lisboa', countryIso: 'PT', lat: 38.7742, lng: -9.1342 },
+  { id: 'OPO', iata: 'OPO', name: 'Francisco Sá Carneiro', city: 'Oporto', countryIso: 'PT', lat: 41.2481, lng: -8.6814 },
+  { id: 'CDG', iata: 'CDG', name: 'Charles de Gaulle', city: 'París', countryIso: 'FR', lat: 49.0097, lng: 2.5479 },
+  { id: 'ORY', iata: 'ORY', name: 'París-Orly', city: 'París', countryIso: 'FR', lat: 48.7262, lng: 2.3652 },
+  { id: 'LHR', iata: 'LHR', name: 'London Heathrow', city: 'Londres', countryIso: 'GB', lat: 51.47, lng: -0.4543 },
+  { id: 'LGW', iata: 'LGW', name: 'London Gatwick', city: 'Londres', countryIso: 'GB', lat: 51.1537, lng: -0.1821 },
+  { id: 'DUB', iata: 'DUB', name: 'Dublin Airport', city: 'Dublín', countryIso: 'IE', lat: 53.4264, lng: -6.2499 },
+  { id: 'AMS', iata: 'AMS', name: 'Amsterdam Schiphol', city: 'Ámsterdam', countryIso: 'NL', lat: 52.3105, lng: 4.7683 },
+  { id: 'BRU', iata: 'BRU', name: 'Brussels Airport', city: 'Bruselas', countryIso: 'BE', lat: 50.901, lng: 4.4844 },
+  { id: 'FRA', iata: 'FRA', name: 'Frankfurt am Main', city: 'Fráncfort', countryIso: 'DE', lat: 50.0379, lng: 8.5622 },
+  { id: 'MUC', iata: 'MUC', name: 'Munich Airport', city: 'Múnich', countryIso: 'DE', lat: 48.3537, lng: 11.775 },
+  { id: 'BER', iata: 'BER', name: 'Berlin Brandenburg', city: 'Berlín', countryIso: 'DE', lat: 52.3667, lng: 13.5033 },
+  { id: 'ZRH', iata: 'ZRH', name: 'Zurich Airport', city: 'Zúrich', countryIso: 'CH', lat: 47.4582, lng: 8.5555 },
+  { id: 'FCO', iata: 'FCO', name: 'Leonardo da Vinci-Fiumicino', city: 'Roma', countryIso: 'IT', lat: 41.8003, lng: 12.2389 },
+  { id: 'MXP', iata: 'MXP', name: 'Milano Malpensa', city: 'Milán', countryIso: 'IT', lat: 45.6301, lng: 8.7255 },
+  { id: 'VIE', iata: 'VIE', name: 'Vienna International', city: 'Viena', countryIso: 'AT', lat: 48.1103, lng: 16.5697 },
+  { id: 'PRG', iata: 'PRG', name: 'Václav Havel Prague', city: 'Praga', countryIso: 'CZ', lat: 50.1008, lng: 14.26 },
+  { id: 'ATH', iata: 'ATH', name: 'Eleftherios Venizelos', city: 'Atenas', countryIso: 'GR', lat: 37.9364, lng: 23.9445 },
+  { id: 'IST', iata: 'IST', name: 'Istanbul Airport', city: 'Estambul', countryIso: 'TR', lat: 41.2753, lng: 28.7519 },
+  { id: 'CPH', iata: 'CPH', name: 'Copenhagen Airport', city: 'Copenhague', countryIso: 'DK', lat: 55.618, lng: 12.6508 },
+  { id: 'ARN', iata: 'ARN', name: 'Stockholm Arlanda', city: 'Estocolmo', countryIso: 'SE', lat: 59.6519, lng: 17.9186 },
+  { id: 'KEF', iata: 'KEF', name: 'Keflavík International', city: 'Reikiavik', countryIso: 'IS', lat: 63.985, lng: -22.6056 },
+
+  // North America
+  { id: 'JFK', iata: 'JFK', name: 'John F. Kennedy International', city: 'Nueva York', countryIso: 'US', lat: 40.6413, lng: -73.7781 },
+  { id: 'EWR', iata: 'EWR', name: 'Newark Liberty International', city: 'Newark / NYC', countryIso: 'US', lat: 40.6895, lng: -74.1745 },
+  { id: 'LAX', iata: 'LAX', name: 'Los Angeles International', city: 'Los Ángeles', countryIso: 'US', lat: 33.9416, lng: -118.4085 },
+  { id: 'SFO', iata: 'SFO', name: 'San Francisco International', city: 'San Francisco', countryIso: 'US', lat: 37.6213, lng: -122.379 },
+  { id: 'MIA', iata: 'MIA', name: 'Miami International', city: 'Miami', countryIso: 'US', lat: 25.7959, lng: -80.287 },
+  { id: 'ORD', iata: 'ORD', name: "O'Hare International", city: 'Chicago', countryIso: 'US', lat: 41.9742, lng: -87.9073 },
+  { id: 'ATL', iata: 'ATL', name: 'Hartsfield-Jackson Atlanta', city: 'Atlanta', countryIso: 'US', lat: 33.6407, lng: -84.4277 },
+  { id: 'LAS', iata: 'LAS', name: 'Harry Reid International', city: 'Las Vegas', countryIso: 'US', lat: 36.084, lng: -115.1537 },
+  { id: 'YYZ', iata: 'YYZ', name: 'Toronto Pearson', city: 'Toronto', countryIso: 'CA', lat: 43.6777, lng: -79.6248 },
+  { id: 'YVR', iata: 'YVR', name: 'Vancouver International', city: 'Vancouver', countryIso: 'CA', lat: 49.1967, lng: -123.1815 },
+  { id: 'MEX', iata: 'MEX', name: 'Benito Juárez International', city: 'Ciudad de México', countryIso: 'MX', lat: 19.4363, lng: -99.0721 },
+  { id: 'CUN', iata: 'CUN', name: 'Cancún International', city: 'Cancún', countryIso: 'MX', lat: 21.0365, lng: -86.8771 },
+  { id: 'PTY', iata: 'PTY', name: 'Tocumen International', city: 'Ciudad de Panamá', countryIso: 'PA', lat: 9.0714, lng: -79.3835 },
+
+  // South America
+  { id: 'EZE', iata: 'EZE', name: 'Ministro Pistarini (Ezeiza)', city: 'Buenos Aires', countryIso: 'AR', lat: -34.8222, lng: -58.5358 },
+  { id: 'GRU', iata: 'GRU', name: 'São Paulo-Guarulhos', city: 'São Paulo', countryIso: 'BR', lat: -23.4356, lng: -46.4731 },
+  { id: 'GIG', iata: 'GIG', name: 'Rio de Janeiro-Galeão', city: 'Río de Janeiro', countryIso: 'BR', lat: -22.809, lng: -43.2506 },
+  { id: 'SCL', iata: 'SCL', name: 'Arturo Merino Benítez', city: 'Santiago', countryIso: 'CL', lat: -33.393, lng: -70.7858 },
+  { id: 'LIM', iata: 'LIM', name: 'Jorge Chávez International', city: 'Lima', countryIso: 'PE', lat: -12.0219, lng: -77.1143 },
+  { id: 'BOG', iata: 'BOG', name: 'El Dorado International', city: 'Bogotá', countryIso: 'CO', lat: 4.7016, lng: -74.1469 },
+
+  // Asia
+  { id: 'HND', iata: 'HND', name: 'Tokyo Haneda', city: 'Tokio', countryIso: 'JP', lat: 35.5494, lng: 139.7798 },
+  { id: 'NRT', iata: 'NRT', name: 'Narita International', city: 'Tokio', countryIso: 'JP', lat: 35.772, lng: 140.3929 },
+  { id: 'ICN', iata: 'ICN', name: 'Incheon International', city: 'Seúl', countryIso: 'KR', lat: 37.4602, lng: 126.4407 },
+  { id: 'SIN', iata: 'SIN', name: 'Singapore Changi', city: 'Singapur', countryIso: 'SG', lat: 1.3644, lng: 103.9915 },
+  { id: 'HKG', iata: 'HKG', name: 'Hong Kong International', city: 'Hong Kong', countryIso: 'CN', lat: 22.308, lng: 113.9185 },
+  { id: 'BKK', iata: 'BKK', name: 'Suvarnabhumi Airport', city: 'Bangkok', countryIso: 'TH', lat: 13.69, lng: 100.7501 },
+  { id: 'DXB', iata: 'DXB', name: 'Dubai International', city: 'Dubái', countryIso: 'AE', lat: 25.2532, lng: 55.3657 },
+  { id: 'DOH', iata: 'DOH', name: 'Hamad International', city: 'Doha', countryIso: 'QA', lat: 25.2731, lng: 51.6081 },
+  { id: 'DEL', iata: 'DEL', name: 'Indira Gandhi International', city: 'Nueva Delhi', countryIso: 'IN', lat: 28.5562, lng: 77.1 },
+
+  // Africa & Oceania
+  { id: 'CAI', iata: 'CAI', name: 'Cairo International', city: 'El Cairo', countryIso: 'EG', lat: 30.1219, lng: 31.4056 },
+  { id: 'CMN', iata: 'CMN', name: 'Mohammed V International', city: 'Casablanca', countryIso: 'MA', lat: 33.3675, lng: -7.5899 },
+  { id: 'RAK', iata: 'RAK', name: 'Marrakech-Menara', city: 'Marrakech', countryIso: 'MA', lat: 31.6069, lng: -8.0363 },
+  { id: 'JNB', iata: 'JNB', name: 'O. R. Tambo International', city: 'Johannesburgo', countryIso: 'ZA', lat: -26.1367, lng: 28.2411 },
+  { id: 'SYD', iata: 'SYD', name: 'Sydney Kingsford Smith', city: 'Sídney', countryIso: 'AU', lat: -33.9399, lng: 151.1753 },
+  { id: 'AKL', iata: 'AKL', name: 'Auckland Airport', city: 'Auckland', countryIso: 'NZ', lat: -37.0082, lng: 174.785 },
+];

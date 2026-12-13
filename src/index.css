@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --wm-bg: #f5f4ef;
+    --wm-surface: #ffffff;
+    --wm-surface-2: #edece5;
+    --wm-border: #e1dfd5;
+    --wm-text: #141c26;
+    --wm-text-muted: #5c6776;
+    --wm-ocean: #d6e4ec;
+    --wm-ocean-deep: #bfd3de;
+    --wm-land: #e9e7de;
+    --wm-land-stroke: #c6c3b6;
+    --wm-accent: #0f766e;
+    --wm-accent-soft: #ccfbf1;
+  }
+
+  .dark {
+    --wm-bg: #0b121b;
+    --wm-surface: #131e2c;
+    --wm-surface-2: #1b283a;
+    --wm-border: #243347;
+    --wm-text: #edf2f7;
+    --wm-text-muted: #8ea0b5;
+    --wm-ocean: #0c1927;
+    --wm-ocean-deep: #09131e;
+    --wm-land: #1f2e42;
+    --wm-land-stroke: #2e4159;
+    --wm-accent: #14b8a6;
+    --wm-accent-soft: #0f2f2e;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--wm-bg);
+    color: var(--wm-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.surface-card {
+  background-color: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+}
+
+.surface-subtle {
+  background-color: var(--wm-surface-2);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pulse-pin {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-pin {
+  animation: pulse-pin 2.4s ease-out infinite;
+}
