@@ -221,6 +221,7 @@ export const WorldMap2D: React.FC<WorldMap2DProps> = ({
                 }}
               >
                 <title>{city.name} (click para desmarcar)</title>
+                <circle r={r * 2.2} fill="transparent" />
                 <circle
                   r={r}
                   fill={status === 'wishlist' ? palette.wishlist : palette.cityPin}

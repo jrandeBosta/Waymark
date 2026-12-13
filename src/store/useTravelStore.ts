@@ -9,6 +9,9 @@ import type {
   TravelProfile,
   TravelStatus,
 } from '../types/travel';
+import { COUNTRY_BY_ID } from '../data/countries';
+import { CITIES } from '../data/cities';
+import { AIRPORTS } from '../data/airports';
 
 const STORAGE_KEY = 'waymark_state_v1';
 
@@ -265,6 +268,29 @@ export function useTravelStore() {
         const nextCountries = { ...profile.countries };
         if (record === null) {
           delete nextCountries[numericId];
+          const meta = COUNTRY_BY_ID[numericId];
+          if (meta) {
+            const alpha2 = meta.alpha2;
+            const nextRegions = { ...profile.regions };
+            for (const key of Object.keys(nextRegions)) {
+              if (key.startsWith(`${alpha2}:`)) delete nextRegions[key];
+            }
+            const nextCities = { ...profile.cities };
+            for (const city of [...CITIES, ...profile.customCities]) {
+              if (city.countryIso === alpha2) delete nextCities[city.id];
+            }
+            const nextAirports = { ...profile.airports };
+            for (const ap of [...AIRPORTS, ...profile.customAirports]) {
+              if (ap.countryIso === alpha2) delete nextAirports[ap.id];
+            }
+            return {
+              ...profile,
+              countries: nextCountries,
+              regions: nextRegions,
+              cities: nextCities,
+              airports: nextAirports,
+            };
+          }
         } else {
           const existing = nextCountries[numericId];
           nextCountries[numericId] = {
