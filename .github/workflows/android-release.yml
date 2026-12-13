@@ -32,8 +32,10 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      - name: Sync Capacitor Android
-        run: npx cap sync android
+      - name: Sync web assets into Android
+        run: |
+          rm -rf android/app/src/main/assets/public/*
+          cp -r dist/* android/app/src/main/assets/public/
 
       - name: Build Android AAB & Debug APK
         working-directory: android
